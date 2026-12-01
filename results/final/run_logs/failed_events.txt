@@ -1,0 +1,13 @@
+base_sf1_w2 failed_events=0
+base_sf2_w2 failed_events=0
+base_sf4_w2 failed_events=0
+base_sf8_w2 failed_events=0
+mem1g_sf4_w2 failed_events=0
+mem512_sf4_w2 failed_events=0
+scale_sf4_w1 failed_events=0
+scale_sf4_w3 failed_events=0
+scale_sf8_w1 failed_events=0
+scale_sf8_w3 failed_events=0
+shuf100_sf4_w2 failed_events=0
+shuf400_sf4_w2 failed_events=0
+shuf50_sf4_w2 failed_events=0
