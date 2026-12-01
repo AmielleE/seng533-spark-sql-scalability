@@ -1,0 +1,125 @@
+
+=== Dataset size (2 workers) ===
+ query    category         SF1          SF2          SF4          SF8  x_SF1_to_SF8  exponent_b
+   s1        Scan 0.29 ± 0.07  0.38 ± 0.10  0.48 ± 0.06  0.73 ± 0.09           2.5        0.43
+   q9        Scan 2.29 ± 0.52  2.72 ± 0.65  3.65 ± 0.69  5.49 ± 0.49           2.4        0.42
+  q28    Scan+agg 3.11 ± 0.33  3.68 ± 0.33  5.33 ± 0.36  9.37 ± 0.71           3.0        0.53
+   j1        Join 1.07 ± 0.15  1.95 ± 0.14  3.40 ± 0.10 22.03 ± 1.02          20.6        1.39
+  q19        Join 1.11 ± 0.27  1.30 ± 0.21  1.79 ± 0.31  2.84 ± 0.21           2.6        0.45
+  q25        Join 3.68 ± 0.52  6.11 ± 0.57 20.81 ± 0.60 37.09 ± 1.39          10.1        1.18
+   a1 Aggregation 0.54 ± 0.09  0.87 ± 0.14  1.38 ± 0.05  2.66 ± 0.13           5.0        0.76
+   a2 Aggregation 6.61 ± 0.42 13.69 ± 0.40 26.05 ± 0.53 59.20 ± 0.51           9.0        1.04
+   q1       Mixed 1.02 ± 0.08  1.33 ± 0.21  1.66 ± 0.21  2.17 ± 0.33           2.1        0.36
+  q22 Join+rollup 5.41 ± 0.47  8.70 ± 1.34 17.18 ± 1.72 28.98 ± 2.29           5.4        0.82
+
+=== Worker scaling ===
+          efficiency             speedup            
+workers           1     2     3       1     2     3
+sf query                                           
+4  s1           1.0  0.71  0.49     1.0  1.42  1.47
+   q9           1.0  0.71  0.54     1.0  1.42  1.63
+   q28          1.0  0.84  0.66     1.0  1.69  1.98
+   j1           1.0  0.63  0.41     1.0  1.27  1.22
+   q19          1.0  0.65  0.46     1.0  1.29  1.37
+   q25          1.0  0.84  0.93     1.0  1.68  2.79
+   a1           1.0  0.81  0.64     1.0  1.63  1.93
+   a2           1.0  0.86  0.82     1.0  1.71  2.47
+   q1           1.0  0.57  0.41     1.0  1.14  1.24
+   q22          1.0  0.43  0.30     1.0  0.87  0.91
+8  s1           1.0  0.81  0.54     1.0  1.61  1.62
+   q9           1.0  0.91  0.78     1.0  1.82  2.35
+   q28          1.0  0.91  0.85     1.0  1.81  2.54
+   j1           1.0  0.90  0.87     1.0  1.81  2.62
+   q19          1.0  0.70  0.51     1.0  1.40  1.54
+   q25          1.0  0.86  0.86     1.0  1.73  2.57
+   a1           1.0  0.90  0.71     1.0  1.80  2.14
+   a2           1.0  0.90  0.75     1.0  1.80  2.25
+   q1           1.0  0.63  0.49     1.0  1.27  1.46
+   q22          1.0  0.79  0.57     1.0  1.59  1.71
+
+=== Throughput ===
+                 sf  workers  shuffle   mem  total_time_s  throughput_qpm
+label                                                                   
+base_sf1_w2      1        2      200  768m          25.1           23.87
+base_sf2_w2      2        2      200  768m          40.7           14.73
+base_sf4_w2      4        2      200  768m          81.7            7.34
+base_sf8_w2      8        2      200  768m         170.6            3.52
+mem1g_sf4_w2     4        2      200    1g          75.4            7.96
+mem512_sf4_w2    4        2      200  512m          77.1            7.79
+scale_sf4_w1     4        1      200  768m         120.0            5.00
+scale_sf4_w3     4        3      200  768m          63.0            9.53
+scale_sf8_w1     8        1      200  768m         296.1            2.03
+scale_sf8_w3     8        3      200  768m         132.6            4.52
+shuf100_sf4_w2   4        2      100  768m          79.3            7.57
+shuf400_sf4_w2   4        2      400  768m          83.4            7.20
+shuf50_sf4_w2    4        2       50  768m          77.7            7.72
+
+=== Sensitivity ===
+             factor  level query    category  mean_s  baseline_s  pct_change  p_welch
+shuffle partitions     50    s1        Scan    0.81        0.48        67.2   0.0023
+shuffle partitions     50    q9        Scan    3.85        3.65         5.4   0.6022
+shuffle partitions     50   q28    Scan+agg    5.55        5.33         4.2   0.3151
+shuffle partitions     50    j1        Join    4.07        3.40        19.9   0.0342
+shuffle partitions     50   q19        Join    1.77        1.79        -1.5   0.8522
+shuffle partitions     50   q25        Join   19.42       20.81        -6.7   0.0038
+shuffle partitions     50    a1 Aggregation    1.29        1.38        -6.3   0.1208
+shuffle partitions     50    a2 Aggregation   23.70       26.05        -9.0   0.0000
+shuffle partitions     50    q1       Mixed    1.69        1.66         1.9   0.8438
+shuffle partitions     50   q22 Join+rollup   15.55       17.18        -9.5   0.1537
+shuffle partitions    100    s1        Scan    0.53        0.48         8.9   0.3329
+shuffle partitions    100    q9        Scan    3.54        3.65        -3.0   0.7360
+shuffle partitions    100   q28    Scan+agg    5.36        5.33         0.6   0.8952
+shuffle partitions    100    j1        Join    3.71        3.40         9.0   0.2702
+shuffle partitions    100   q19        Join    1.84        1.79         2.8   0.7093
+shuffle partitions    100   q25        Join   20.46       20.81        -1.7   0.3190
+shuffle partitions    100    a1 Aggregation    1.22        1.38       -11.6   0.0020
+shuffle partitions    100    a2 Aggregation   24.69       26.05        -5.2   0.0042
+shuffle partitions    100    q1       Mixed    1.82        1.66         9.7   0.3305
+shuffle partitions    100   q22 Join+rollup   16.15       17.18        -6.0   0.3656
+shuffle partitions    400    s1        Scan    0.52        0.48         7.4   0.3292
+shuffle partitions    400    q9        Scan    3.86        3.65         5.8   0.5020
+shuffle partitions    400   q28    Scan+agg    5.40        5.33         1.3   0.7291
+shuffle partitions    400    j1        Join    3.60        3.40         6.0   0.2920
+shuffle partitions    400   q19        Join    1.76        1.79        -1.8   0.8209
+shuffle partitions    400   q25        Join   22.51       20.81         8.2   0.0019
+shuffle partitions    400    a1 Aggregation    1.37        1.38        -0.4   0.8718
+shuffle partitions    400    a2 Aggregation   26.01       26.05        -0.1   0.9060
+shuffle partitions    400    q1       Mixed    1.66        1.66        -0.2   0.9795
+shuffle partitions    400   q22 Join+rollup   16.69       17.18        -2.8   0.5644
+   executor memory 512 MB    s1        Scan    0.55        0.48        14.0   0.0664
+   executor memory 512 MB    q9        Scan    3.58        3.65        -1.9   0.8444
+   executor memory 512 MB   q28    Scan+agg    5.18        5.33        -2.8   0.5708
+   executor memory 512 MB    j1        Join    4.00        3.40        17.6   0.0251
+   executor memory 512 MB   q19        Join    1.70        1.79        -5.2   0.4888
+   executor memory 512 MB   q25        Join   19.69       20.81        -5.4   0.0103
+   executor memory 512 MB    a1 Aggregation    1.40        1.38         1.7   0.4263
+   executor memory 512 MB    a2 Aggregation   24.35       26.05        -6.5   0.0143
+   executor memory 512 MB    q1       Mixed    1.43        1.66       -13.6   0.0932
+   executor memory 512 MB   q22 Join+rollup   15.16       17.18       -11.7   0.0294
+   executor memory   1 GB    s1        Scan    0.56        0.48        16.2   0.0500
+   executor memory   1 GB    q9        Scan    3.57        3.65        -2.2   0.7893
+   executor memory   1 GB   q28    Scan+agg    5.22        5.33        -2.0   0.6736
+   executor memory   1 GB    j1        Join    3.32        3.40        -2.4   0.2727
+   executor memory   1 GB   q19        Join    1.74        1.79        -3.2   0.6713
+   executor memory   1 GB   q25        Join   19.72       20.81        -5.3   0.0715
+   executor memory   1 GB    a1 Aggregation    1.31        1.38        -4.7   0.1619
+   executor memory   1 GB    a2 Aggregation   23.78       26.05        -8.7   0.0004
+   executor memory   1 GB    q1       Mixed    1.62        1.66        -2.4   0.6953
+   executor memory   1 GB   q22 Join+rollup   14.58       17.18       -15.1   0.0106
+
+=== Utilization ===
+                 active_workers  cpu_mean_pct  cpu_peak_pct  mem_mean_mb  mem_peak_mb
+label                                                                               
+base_sf1_w2                  2          62.9           100       1250.2         1626
+base_sf2_w2                  2          67.6           100       1163.7         1523
+base_sf4_w2                  2          72.8           100       1208.1         1555
+base_sf8_w2                  2          82.9           100       1235.8         1609
+mem1g_sf4_w2                 2          73.8           100       1235.4         1801
+mem512_sf4_w2                2          72.8           100       1144.7         1376
+scale_sf4_w1                 1          87.0           100       1166.0         1480
+scale_sf4_w3                 3          66.7           100       1197.4         1554
+scale_sf8_w1                 1          88.7           100       1282.2         1508
+scale_sf8_w3                 3          69.2           100       1221.3         1556
+shuf100_sf4_w2               2          72.9           100       1184.1         1612
+shuf400_sf4_w2               2          74.8           100       1187.8         1573
+shuf50_sf4_w2                2          73.1           100       1169.6         1549
