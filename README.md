@@ -49,4 +49,8 @@ python scripts/analyze_final.py results/final analysis
 This reads `results/final/results.csv` and `results/final/monitor/` and writes the tables, figures and
 `analysis_printout.txt` into `analysis/`.
 
+## Notes on the data
 
+- `results/final/` has the raw data used in the report. `results.csv` has one row per query run, `diagnostics.csv` has shuffle and spill volumes from single runs, and `monitor/` has CPU and memory logs for each experiment and worker.
+- `results/excluded/` has the first attempt at the executor-memory experiments (`mem512_sf4_w2` and `mem1g_sf4_w2`). One worker could not launch executors, so these runs effectively used one worker. They are not used in the analysis. We turned off automatic updates, reran both experiments with `scripts/run_fix.sh`, and the rerun has no failed executors. `results/final/run_logs/failed_events.txt` lists the failed-executor count for every experiment in `results/final/` (all 0).
+- `results/midterm_summary/` has summary tables from the midterm batch. The final report does not use them.
