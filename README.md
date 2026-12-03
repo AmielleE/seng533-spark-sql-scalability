@@ -18,9 +18,10 @@ We used four `m1.small` VMs (2 vCPUs, 2 GB RAM each) on Cybera RAC with Ubuntu 2
 
 ## Data
 
-Data is generated with DuckDB's TPC-DS extension, exported as Parquet, and copied to the same path on every worker (there is no shared file system). On the driver:
+Data is generated with DuckDB's TPC-DS extension, exported as Parquet, and copied to the same path on every worker (there is no shared file system). On the driver, from the repository root with a Python virtual environment active:
 
 ```
+python -m pip install duckdb
 python scripts/gen_tpcds.py 4 # repeat for SF 1, 2, 8 (writes ~/tpcds/sfN)
 scripts/copy_to_cluster.sh 1 2 4 8 # copies scripts and queries, distributes the data to the workers
 ```
